@@ -1,0 +1,18 @@
+[Unit]
+Description=MusicBuddy device app
+After=network-online.target bluetooth.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/musicbuddy
+EnvironmentFile=/etc/musicbuddy/musicbuddy.env
+ExecStart=/usr/bin/python3 -m musicbuddy
+Restart=on-failure
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

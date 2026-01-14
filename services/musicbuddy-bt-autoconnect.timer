@@ -1,0 +1,10 @@
+[Unit]
+Description=Retry Bluetooth auto connect periodically
+
+[Timer]
+OnBootSec=20
+OnUnitActiveSec=30
+Unit=musicbuddy-bt-autoconnect.service
+
+[Install]
+WantedBy=timers.target

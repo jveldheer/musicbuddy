@@ -1,0 +1,11 @@
+[Unit]
+Description=MusicBuddy Bluetooth auto connect
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/pi/musicbuddy/scripts/bt_autoconnect.sh
+
+[Install]
+WantedBy=multi-user.target
